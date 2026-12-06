@@ -1,0 +1,57 @@
+/* Staff and admin dashboards */
+.dash-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:22px}
+.dash-top .lead{margin:6px 0 0}
+.range,.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs{margin-bottom:20px}
+.range a,.tabs a{padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500;background:var(--surface)}
+.range a.on,.tabs a.on{background:var(--aqua-d);border-color:var(--aqua-d);color:#fff}
+.tabs b{margin-left:6px}
+.flash{background:var(--surface);border-left:4px solid var(--aqua);padding:10px 14px;margin-bottom:16px;border-radius:6px}
+.muted{color:var(--muted)}
+.btn.sm{width:auto;margin:0;padding:7px 14px;font-size:.88rem;background:var(--aqua-d);color:#fff}
+.btn.sm.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.go{width:auto;margin:0;padding:10px 20px;font-size:.95rem;background:var(--sun);color:#2a1c00}
+@media (prefers-color-scheme:dark){.range a.on,.tabs a.on,.btn.sm:not(.ghost){color:#06222c}}
+
+/* analytics */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kpi span{display:block;color:var(--muted);font-size:.88rem}
+.kpi b{display:block;font:800 1.7rem 'Bricolage Grotesque',Figtree,sans-serif;margin:2px 0}
+.kpi small{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:22px}
+.vchart{display:flex;align-items:flex-end;gap:4px;height:200px;padding-top:8px}
+.vcol{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.vbar{width:100%;max-width:36px;background:var(--aqua-d);border-radius:4px 4px 0 0;min-height:2px}
+.vval,.vlab{font-size:.7rem;color:var(--muted);white-space:nowrap;height:1.1em}
+.vlab{margin-top:4px}
+.vchart.many .vval{display:none}
+.hb{display:grid;grid-template-columns:minmax(80px,38%) 1fr auto;gap:10px;align-items:center;margin:9px 0;font-size:.92rem}
+.hb-t{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.hb-t span{display:block;height:100%;background:var(--aqua-d);border-radius:999px}
+.hb-v{font-weight:600;white-space:nowrap}
+.t{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--surface);border:1px solid var(--line)}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.t-wrap{overflow-x:auto}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:600;background:var(--line);color:#0d2b3a}
+.badge.Received{background:#fff0c7;color:#4a3300}.badge.Preparing{background:#bfe9f3;color:#06394a}
+.badge.Out{background:#e1d8ff;color:#2b1a6b}.badge.Delivered{background:#c8efd0;color:#0b3d1a}
+details.staff{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:22px 0}
+details.staff summary{cursor:pointer;font-weight:600}
+.staff-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:6px}
+
+/* staff order cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.ocard{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:16px 18px}
+.ocard.Received{border-left-color:var(--sun)}.ocard.Preparing{border-left-color:var(--aqua)}
+.ocard.Out{border-left-color:#7a5cff}.ocard.Delivered{border-left-color:#3aa86a}
+.ocard-h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ocard .no{font:800 1.25rem 'Bricolage Grotesque',Figtree,sans-serif}
+.ocard .meta{color:var(--muted);font-size:.9rem;margin:4px 0}
+.ocard ul{margin:8px 0;padding-left:20px}
+.ocard .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ocard form{margin:0}
+
+@media (max-width:820px){.grid2,.grid3,.staff-grid{grid-template-columns:1fr}}
+@media print{header.hero,footer,.noprint,details.staff{display:none!important}body{background:#fff}}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>RENE Water Refilling Station – Online Ordering and Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="hero">
+        <div class="wrap">
+            <nav><a class="logo" href="#top"><span class="drop"></span>RENE Refill</a>
+                <div><a href="#order" class="keep">Order</a><a href="#track" class="keep">Track</a><a
+                        href="#system">About the system</a></div>
+            </nav>
+            <div class="hero-grid" id="top">
+                <div>
+                    <h1>Refill water, delivered to your door.</h1>
+                    <p>Order purified water gallons online, pick a delivery time, and follow your order from the station
+                        to your doorstep. No phone calls, no waiting in line.</p>
+                    <a class="btn" href="#order">Order now</a><a class="btn alt" href="#track">Track an order</a>
+                </div>
+                <div class="tank" id="tank" role="img" aria-label="Water tank showing gallons ordered today">
+                    <div class="level" id="level"></div>
+                    <div class="tank-label"><span id="count">0</span><small>gallons ordered today</small></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="order">
+        <div class="wrap">
+            <h2>Place an order</h2>
+            <p class="lead">Choose your items, enter your delivery details, and confirm. Delivery is free for orders of
+                5 or more gallons.</p>
+            <div class="order-grid">
+                <div class="items" id="items"></div>
+                <form class="panel" id="form" novalidate>
+                    <h3>Delivery details</h3>
+                    <label for="name">Full name</label><input id="name" autocomplete="name">
+                    <label for="phone">Mobile number</label><input id="phone" inputmode="tel" autocomplete="tel"
+                        placeholder="09XX XXX XXXX">
+                    <label for="addr">Delivery address</label><textarea id="addr" rows="2"
+                        autocomplete="street-address"></textarea>
+                    <label for="slot">Delivery time</label>
+                    <select id="slot">
+                        <option>As soon as possible</option>
+                        <option>8:00 – 10:00 AM</option>
+                        <option>10:00 AM – 12:00 PM</option>
+                        <option>1:00 – 3:00 PM</option>
+                        <option>3:00 – 5:00 PM</option>
+                    </select>
+                    <label for="pay">Payment</label>
+                    <select id="pay">
+                        <option>Cash on delivery</option>
+                        <option>GCash</option>
+                        <option>Maya</option>
+                    </select>
+                    <div style="margin-top:16px">
+                        <div class="row"><span>Items</span><span id="sub">₱0</span></div>
+                        <div class="row"><span>Delivery fee</span><span id="fee">₱0</span></div>
+                        <div class="row total"><span>Total</span><span id="tot">₱0</span></div>
+                    </div>
+                    <p class="err" id="err" role="alert"></p>
+                    <button class="btn" type="submit">Place order</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="track" id="track">
+        <div class="wrap">
+            <h2>Track your order</h2>
+            <p class="lead">Enter the order number you received after checkout.</p>
+            <div class="track-box">
+                <form class="panel" id="tform">
+                    <label for="oid" style="margin-top:0">Order number</label>
+                    <input id="oid" placeholder="e.g. BD-1001" autocomplete="off">
+                    <p class="err" id="terr" role="alert" style="color:#ffb3a7"></p>
+                    <button class="btn" type="submit" style="background:var(--sun);color:#2a1c00">Check status</button>
+                </form>
+                <div class="panel" id="result">
+                    <p class="status-msg" id="smsg">No order selected yet. Place an order or enter an order number.</p>
+                    <ol class="steps" id="steps"></ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="system">
+        <div class="wrap">
+            <h2>How the system was developed</h2>
+            <p class="lead">The system replaces phone and text orders with one platform that connects customers, station
+                staff, and delivery riders.</p>
+            <div class="modules">
+                <div class="mod">
+                    <h3>Customer ordering</h3>
+                    <p>Browse products, set quantities, enter an address and delivery slot, and pay online or on
+                        delivery.</p>
+                </div>
+                <div class="mod">
+                    <h3>Station dashboard</h3>
+                    <p>Staff see new orders, mark them as preparing, and track daily refills, stock of containers, and
+                        sales.</p>
+                </div>
+                <div class="mod">
+                    <h3>Delivery management</h3>
+                    <p>Orders are assigned to riders, who update each stop as out for delivery or delivered.</p>
+                </div>
+            </div>
+            <div class="flow" aria-label="Order flow"><span>Customer orders</span><i>›</i><span>Station
+                    confirms</span><i>›</i><span>Gallons refilled</span><i>›</i><span>Rider
+                    delivers</span><i>›</i><span>Payment recorded</span></div>
+            <div class="two">
+                <div>
+                    <h3>Objectives</h3>
+                    <ul>
+                        <li>Reduce manual order taking and missed orders</li>
+                        <li>Give customers a clear delivery status</li>
+                        <li>Keep accurate records of orders, stock, and sales</li>
+                        <li>Plan delivery routes by address and time slot</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Development approach</h3>
+                    <ul>
+                        <li>Requirements gathered from station owner, staff, and customers</li>
+                        <li>Agile build in short cycles with user testing</li>
+                        <li>Web front end, server-side logic, and a relational database</li>
+                        <li>Tested for usability, accuracy, and order handling</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="wrap">RENE Water Refilling Station · Online Ordering and Delivery System.</div>
+    </footer>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+    <script src="refill.js"></script>
+</body>
+
+</html>

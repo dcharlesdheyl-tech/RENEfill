@@ -1,0 +1,15 @@
+nav a[data-auth]{cursor:pointer}
+#authDlg{border:1px solid var(--line);border-radius:14px;padding:22px;width:min(420px,92vw);background:var(--surface);color:var(--ink)}
+#authDlg::backdrop{background:rgba(5,20,28,.65)}
+.auth-head{display:flex;justify-content:space-between;align-items:center}
+.auth-x{border:0;background:transparent;color:var(--muted);font-size:1.6rem;line-height:1;cursor:pointer;padding:4px 8px}
+.auth-tabs{display:flex;gap:6px;margin:14px 0 4px}
+.auth-tabs button{flex:1;padding:9px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;font:600 .95rem Figtree,sans-serif;cursor:pointer}
+.auth-tabs button.on{background:var(--aqua-d);border-color:var(--aqua-d);color:#fff}
+#authDlg .btn{width:100%;margin-top:14px;background:var(--aqua-d);color:#fff}
+@media (prefers-color-scheme:dark){#authDlg .btn,.auth-tabs button.on{color:#06222c}}
+.my-orders{margin:0 0 24px}
+.my-orders p{margin:0 0 10px;font-weight:600}
+.my-orders .chips{display:flex;flex-wrap:wrap;gap:8px}
+.my-orders button{background:#0a2f43;border:1.5px solid #2f6076;color:#fff;border-radius:999px;padding:8px 16px;font:500 .92rem Figtree,sans-serif;cursor:pointer}
+.my-orders button:hover{border-color:var(--sun)}
